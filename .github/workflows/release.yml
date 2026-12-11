@@ -2,6 +2,11 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to (re)publish to Modrinth and Hangar (e.g. v1.0.3)
+        required: true
 
 permissions:
   contents: write
@@ -9,7 +14,10 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
+      # On a manual run this is the branch the workflow was started from (use main, which contains the tag's code)
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
@@ -17,25 +25,30 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
       - name: Smoke test 26.3 (čistý Paper server)
+        if: github.event_name == 'push'
         run: ./scripts/smoke-test.sh 26.3
       - name: Smoke test 26.4 (čistý Paper server)
+        if: github.event_name == 'push'
         run: rm -rf run && ./scripts/smoke-test.sh 26.4   # fresh world, the 26.3 one would be upgraded
       - name: Release notes (this version only)
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${TAG#v}"
           awk -v v="$VERSION" '$0=="## "v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
           test -s notes.md
       - name: GitHub Release
+        if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
           files: build/libs/*.jar
           fail_on_unmatched_files: true
           body_path: notes.md
       - name: Modrinth
+        if: ${{ !cancelled() }}
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: ./gradlew modrinth
       - name: Hangar
+        if: ${{ !cancelled() }}
         env:
           HANGAR_API_KEY: ${{ secrets.HANGAR_API_KEY }}
         run: ./gradlew publishPluginPublicationToHangar
