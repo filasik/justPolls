@@ -30,7 +30,7 @@ so there is no inventory GUI and nothing for players to install.
 
 ## Installation
 1. Download the `.jar` from Modrinth / GitHub Releases.
-2. Put it into `plugins/` on a Paper server (Minecraft 26.3).
+2. Put it into `plugins/` on a Paper server (Minecraft 26.3 or 26.4).
 3. Start the server (the first start needs internet access: database drivers are downloaded once from Maven Central).
 
 ## Commands and permissions

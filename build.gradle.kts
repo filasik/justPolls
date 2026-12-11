@@ -100,13 +100,15 @@ val releaseNotes: Provider<String> = providers.fileContents(layout.projectDirect
     section.ifEmpty { throw GradleException("CHANGELOG.md has no section '" + header + "'") }
 }
 
+val supportedMinecraftVersions = (project.property("supportedMinecraftVersions") as String).split(",").map { it.trim() }.filter { it.isNotEmpty() }
+
 modrinth {
     token = System.getenv("MODRINTH_TOKEN")
     projectId = project.property("modrinthId") as String
     versionNumber = project.version as String
     versionType = "release"
     uploadFile.set(tasks.shadowJar)
-    gameVersions.addAll(project.property("minecraftVersion") as String)
+    gameVersions.addAll(supportedMinecraftVersions)
     loaders.addAll("paper", "purpur", "folia")
     changelog = releaseNotes
     syncBodyFrom = providers.fileContents(layout.projectDirectory.file("docs/modrinth.md")).asText
@@ -123,7 +125,7 @@ hangarPublish {
         platforms {
             register(io.papermc.hangarpublishplugin.model.Platforms.PAPER) {
                 jar = tasks.shadowJar.flatMap { it.archiveFile }
-                platformVersions = listOf(project.property("minecraftVersion") as String)
+                platformVersions = supportedMinecraftVersions
             }
         }
     }

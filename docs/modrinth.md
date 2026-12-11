@@ -44,7 +44,7 @@ Everything is commented in `plugins/JustPolls/config.yml`:
 
 ## Compatibility
 - Paper (and forks such as Purpur); designed to be Folia-ready
-- Minecraft 26.3 (the dialog menus need 1.21.6 or newer)
+- Minecraft 26.3 and 26.4 (the dialog menus need 1.21.6 or newer)
 - Java 25
 - The first start downloads the database drivers from Maven Central
 
