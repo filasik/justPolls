@@ -125,7 +125,8 @@ hangarPublish {
         platforms {
             register(io.papermc.hangarpublishplugin.model.Platforms.PAPER) {
                 jar = tasks.shadowJar.flatMap { it.archiveFile }
-                platformVersions = supportedMinecraftVersions
+                // Hangar accepted a single platform version (the one the plugin is built for); a two-version list failed with 400 in 1.0.3
+                platformVersions = listOf(project.property("minecraftVersion") as String)
             }
         }
     }
