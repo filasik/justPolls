@@ -14,7 +14,7 @@ The menus use the native **dialog screens** introduced in Minecraft 1.21.6 (butt
 
 | | |
 | :--- | :--- |
-| **Platform** | Paper (built and tested against Minecraft `26.3`), Folia-ready by design |
+| **Platform** | Paper, Minecraft `26.3` and `26.4` (built against the 26.4 API, tested on both), Folia-ready by design |
 | **Java** | 25 or newer |
 | **Storage** | SQLite (default) or MariaDB / MySQL |
 | **Languages** | English, Czech (every text editable, MiniMessage) |

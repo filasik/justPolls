@@ -27,7 +27,7 @@ Base command [ICODE]/justpolls[/ICODE], aliases [ICODE]/poll[/ICODE], [ICODE]/po
 
 [SIZE=5][B]Setup[/B][/SIZE]
 [LIST=1]
-[*]Drop the jar into plugins/ (Paper, Minecraft 26.3, Java 25) and start the server. The first start downloads the database drivers.
+[*]Drop the jar into plugins/ (Paper, Minecraft 26.3 or 26.4, Java 25) and start the server. The first start downloads the database drivers.
 [*]Optional: set [ICODE]discord.enabled: true[/ICODE] and [ICODE]discord.webhook-url[/ICODE] in config.yml, then run [ICODE]/justpolls webhook-test[/ICODE].
 [*]Create a poll: [ICODE]/poll create[/ICODE] or [ICODE]/poll quick 1h Best season? | Summer | Winter[/ICODE].
 [/LIST]

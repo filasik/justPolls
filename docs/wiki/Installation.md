@@ -4,7 +4,7 @@
 
 | | |
 | :--- | :--- |
-| Server | **Paper** (JustPolls is built against Minecraft `26.3`). Forks such as Purpur work too. Folia is supported by design. |
+| Server | **Paper** (Minecraft `26.3` or `26.4`; the same jar runs on both). Forks such as Purpur work too. Folia is supported by design. |
 | Java | **25** or newer |
 | Clients | Java Edition with dialog support (Minecraft 1.21.6 or newer). Nothing to install on the client. |
 | Internet | Needed on the **first start** only (see below) |

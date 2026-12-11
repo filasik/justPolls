@@ -15,9 +15,25 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew build   # compiles with -Werror and runs the unit tests
-      - name: Smoke test
-        run: ./scripts/smoke-test.sh
       - uses: actions/upload-artifact@v4
         with:
           name: JustPolls
           path: build/libs/*.jar
+
+  # The same jar on every Minecraft version it is published for (supportedMinecraftVersions)
+  smoke-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ["26.3", "26.4"]
+    name: smoke-test (${{ matrix.minecraft }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Smoke test
+        run: ./scripts/smoke-test.sh ${{ matrix.minecraft }}

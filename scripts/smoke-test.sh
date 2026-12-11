@@ -1,21 +1,24 @@
 #!/usr/bin/env bash
 # Smoke test: nastartuje čistý Paper s pluginem, ověří že se načetl bez chyb a server vypne.
 # Vyžaduje plugin xyz.jpenilla.run-paper (runServer). V CI nastavena proměnná CI=true (potvrzení EULA).
+# Verze MC: první argument (např. ./scripts/smoke-test.sh 26.3), jinak minecraftVersion z gradle.properties.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 NAME="$(grep -E '^pluginName=' gradle.properties | cut -d= -f2-)"
+MC_ARGS=()
+[ -n "${1:-}" ] && MC_ARGS=("-PminecraftVersion=$1")
 LOG="run/logs/latest.log"
 rm -rf run/logs
 
 echo ">> build"
 ./gradlew build -x test || { echo "FAIL: build"; exit 1; }
 
-echo ">> start Paper (max 5 min)"
+echo ">> start Paper ${1:-} (max 5 min)"
 # `stop` must wait until the server is up ("Done ("), otherwise Paper fails on it with a NullPointerException.
 # `timeout` does not exist on macOS, perl is the fallback.
 limit() { if command -v timeout >/dev/null; then timeout "$@"; else local t=$1; shift; perl -e 'alarm shift; exec @ARGV' "$t" "$@"; fi; }
 ( for _ in $(seq 1 140); do sleep 2; grep -qs "Done (" "$LOG" && break; done; sleep 3; echo stop ) \
-  | limit 300 ./gradlew runServer --console=plain > smoke-output.txt 2>&1
+  | limit 300 ./gradlew runServer ${MC_ARGS[@]+"${MC_ARGS[@]}"} --console=plain > smoke-output.txt 2>&1
 CODE=$?
 
 [ -f "$LOG" ] || { echo "FAIL: chybí $LOG (server nenastartoval)"; tail -30 smoke-output.txt; exit 1; }

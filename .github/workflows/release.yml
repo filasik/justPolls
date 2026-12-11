@@ -16,8 +16,10 @@ jobs:
           distribution: temurin
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
-      - name: Smoke test (čistý Paper server)
-        run: ./scripts/smoke-test.sh
+      - name: Smoke test 26.3 (čistý Paper server)
+        run: ./scripts/smoke-test.sh 26.3
+      - name: Smoke test 26.4 (čistý Paper server)
+        run: rm -rf run && ./scripts/smoke-test.sh 26.4   # fresh world, the 26.3 one would be upgraded
       - name: Release notes (this version only)
         run: |
           VERSION="${GITHUB_REF_NAME#v}"

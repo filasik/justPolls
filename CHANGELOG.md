@@ -1,3 +1,6 @@
+## 1.0.3
+- Minecraft / Paper 26.4 support: built against the Paper 26.4 API and smoke-tested on 26.3 and 26.4 in CI. The same jar runs on both versions (api-version stays 26.3)
+
 ## 1.0.2
 - bStats anonymous statistics are now active (plugin id 35312); charts: language and storage type. Opt out with `metrics: false` in `config.yml` or globally in `plugins/bStats/config.yml`
 
