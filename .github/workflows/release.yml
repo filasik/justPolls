@@ -46,7 +46,15 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-        run: ./gradlew modrinth
+        run: |
+          # A re-run must not create a duplicate version on Modrinth
+          PROJECT=$(sed -n 's/^modrinthId=//p' gradle.properties)
+          VERSION="${TAG#v}"
+          if curl -fsS -H "User-Agent: filasik/justPolls release workflow" "https://api.modrinth.com/v2/project/$PROJECT/version" | jq -e --arg v "$VERSION" 'any(.[]; .version_number == $v)' >/dev/null; then
+            echo "Modrinth already has version $VERSION, skipping"
+          else
+            ./gradlew modrinth
+          fi
       - name: Hangar
         if: ${{ !cancelled() }}
         env:
